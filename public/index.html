@@ -4,10 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bruno &amp; Fae Zouk Weekender – Budapest, 2027. február 5–7.</title>
+<meta name="description" content="Brazil zouk hétvége Bruno & Fae-vel (USA) Budapesten, 2027. február 5–7., Víg1. / Brazilian zouk weekend with Bruno & Fae (USA) in Budapest, 5–7 February 2027.">
+<meta property="og:title" content="Bruno & Fae Zouk Weekender – Budapest 2027">
+<meta property="og:description" content="2027. február 5–7., Víg1, Budapest · 5–7 February 2027, Budapest">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14101f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314101f'/%3E%3Cpath d='M16 18h32L20 46h28' fill='none' stroke='%23f2b441' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#14101f; --bg2:#1c1730; --card:#221c3a; --text:#f1edf7; --muted:#b9b1cc;
+  --accent:#f2b441; --accent2:#e2557a; --line:rgba(255,255,255,.12); --btn-text:#1a1305;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#fbf8f3; --bg2:#f2ece2; --card:#ffffff; --text:#221c2e; --muted:#5f5873;
+    --accent:#b9770e; --accent2:#c23b63; --line:rgba(0,0,0,.12); --btn-text:#ffffff; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* language switch: only the active language is shown */
+html[lang="hu"] [lang="en"], html[lang="en"] [lang="hu"]{display:none !important}
+
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+header.top .brand{font-weight:700;letter-spacing:.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:14px;color:var(--muted)}
+html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{background:var(--accent);color:var(--btn-text);font-weight:700}
+.btn{display:inline-block;background:var(--accent);color:var(--btn-text);font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;border:0}
+.btn.small{padding:7px 16px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 20% -10%,color-mix(in srgb,var(--accent2) 35%,transparent),transparent),radial-gradient(900px 500px at 100% 0,color-mix(in srgb,var(--accent) 25%,transparent),transparent),var(--bg2);padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:10px 0 14px}
+.hero .when{font-size:clamp(19px,3vw,26px);margin:0 0 6px}
+.hero .where{color:var(--muted);margin:0 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-img{margin-top:36px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.hero-img img{width:100%;height:auto}
+
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;line-height:1.2}
+section h2::before{content:"★ ";color:var(--accent)}
+.lead{font-size:1.08em}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px}
+.people figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.people img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.people figcaption{padding:10px 14px;font-weight:700}
+@media(max-width:560px){.people{grid-template-columns:1fr 1fr;gap:10px}.hide-sm{display:none}}
+
+.days{display:grid;gap:14px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.day h3{margin:0 0 6px;font-size:18px}
+.day p{margin:4px 0;color:var(--muted)}
+.day .t{color:var(--text);font-weight:700}
+.note{color:var(--muted);font-size:.92em;margin-top:14px}
+
+.tiers{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tiers li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.tiers .name{font-weight:700}
+.tiers .sub{display:block;color:var(--muted);font-size:.9em;font-weight:400}
+.tiers .price{font-weight:800;white-space:nowrap;color:var(--accent)}
+.tiers li.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+
+.venue ul,.reg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.venue li,.reg li{padding-left:2px}
+.reg .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
+.reg .box h3{margin:0 0 8px}
+.small-print{color:var(--muted);font-size:.93em}
+
+footer{padding:40px 0 60px;color:var(--muted);text-align:center}
+footer .sig{color:var(--text);font-weight:700}
+footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+</style>
 </head>
 <body>
-<h1>Bruno &amp; Fae Zouk Weekender</h1>
-<p>2027. február 5–7., Budapest, Víg1. Az oldal hamarosan elkészül.</p>
-<p><a href="https://tally.so/r/LDGxBv">Regisztráció / Registration</a></p>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Bruno &amp; Fae<span class="hide-sm"> · Zouk Weekender</span></div>
+    <div class="lang" role="group" aria-label="Language / Nyelv">
+      <button type="button" data-set="hu">HU</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+    <a class="btn small" href="#regisztracio"><span lang="hu">Regisztráció</span><span lang="en">Register</span></a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker"><span lang="hu">Brazil zouk hétvége</span><span lang="en">Brazilian zouk weekend</span></div>
+    <h1>Bruno &amp; Fae<br>Zouk Weekender</h1>
+    <p class="when"><span lang="hu">2027. február 5–7. · Budapest</span><span lang="en">5–7 February 2027 · Budapest</span></p>
+    <p class="where">Víg1, 1137 Budapest, Vígszínház utca 1.</p>
+    <div class="cta">
+      <a class="btn" href="#regisztracio"><span lang="hu">Jegyek és regisztráció</span><span lang="en">Passes &amp; registration</span></a>
+      <a class="btn ghost" href="#program"><span lang="hu">Program</span><span lang="en">Program</span></a>
+    </div>
+    <div class="hero-img"><img src="img/hero.jpg" alt="Bruno &amp; Fae" onerror="this.parentNode.remove()"></div>
+  </div>
+</div>
+
+<section id="tanarok">
+  <div class="wrap">
+    <h2><span lang="hu">Bruno &amp; Fae</span><span lang="en">Bruno &amp; Fae</span></h2>
+    <div class="people" id="people">
+      <figure><img src="img/bruno.jpg" alt="Bruno" onerror="this.parentNode.remove()"><figcaption>Bruno</figcaption></figure>
+      <figure><img src="img/fae.jpg" alt="Fae" onerror="this.parentNode.remove()"><figcaption>Fae</figcaption></figure>
+    </div>
+
+    <div lang="hu">
+      <p class="lead">Február elején Budapestre érkezik Bruno &amp; Fae, az Egyesült Államok egyik legmagasabban rangsorolt brazil zouk párosa. 2024-es brazil zouk világbajnokok a csapat kategóriában, számos Jack &amp; Jill verseny győztesei (az All-Star/Advanced szinteken), BZDC minősített bírók, valamint a denveri Elevation Zouk Festival és az orlandói Sunset Zouk Marathon szervezői.</p>
+      <p>2015 novemberében kezdtek együtt táncolni Los Angelesben, azóta tanítottak és felléptek az USA nagy eseményein és nemzetközi fesztiválokon is. A Brazil Zouk World Championships versenyen 1. és 2. helyezést is elértek Jack &amp; Jillben, és feltűntek a Hollywoodban készült “Fences” című filmben is.</p>
+      <p>Fae klasszikus balett, modern, kortárs és commercial jazz, hip-hop és heels koreográfiák háttérrel rendelkezik, emellett All-Star west coast swing táncos. Bruno hip-hop, salsa, kizomba és természetesen brazil zouk képzettségű, a portugáliai Braga társastáncos közösségében 14 éves kora óta otthonosan mozog.</p>
+      <p>Arról ismertek a zoukos közösségben, hogy minőségi, jól strukturált óráikon a mozdulatokat és a tánckoncepciókat bármilyen szinten könnyen elsajátíthatóvá bontják le. Technikai, szintre szabott workshopokat tartanak.</p>
+    </div>
+    <div lang="en">
+      <p class="lead">In early February, Bruno &amp; Fae are coming to Budapest. They are one of the highest-ranking Brazilian zouk couples in the USA: 2024 Brazilian Zouk World Champions in the Teams division, winners of numerous Jack &amp; Jill competitions (All-Star/Advanced), BZDC certified judges, and directors of the Elevation Zouk Festival in Denver and the Sunset Zouk Marathon in Orlando.</p>
+      <p>They started dancing together in Los Angeles in November 2015 and have since taught and performed at major events across the USA and internationally. They took 1st and 2nd place in Jack &amp; Jill at the Brazilian Zouk World Championships and were featured in the Hollywood production of the movie “Fences”.</p>
+      <p>Fae has a background in classical ballet, modern, contemporary and commercial jazz, as well as hip hop and heels choreography, and she is an All-Star west coast swing dancer. Bruno is trained in hip hop, salsa, kizomba and of course Brazilian zouk, and has been part of the social dance scene of his hometown Braga, Portugal since he was 14.</p>
+      <p>They are known in the zouk community for quality, well-structured classes that break down moves and dance concepts so that dancers of any level can master them. They teach technique-based workshops tailored to each level.</p>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <h2><span lang="hu">Program</span><span lang="en">Program</span></h2>
+    <div class="days">
+      <div class="day">
+        <h3><span lang="hu">Február 5., péntek</span><span lang="en">5 Feb, Friday</span></h3>
+        <p><span class="t">20:00</span> Welcome Party</p>
+      </div>
+      <div class="day">
+        <h3><span lang="hu">Február 6., szombat</span><span lang="en">6 Feb, Saturday</span></h3>
+        <p><span lang="hu">Napközben, főleg délután táncórák (pontos időpontok később)</span><span lang="en">During the day, mainly in the afternoon: classes (exact times to follow)</span></p>
+        <p><span class="t">20:00</span> Zouk Night</p>
+      </div>
+      <div class="day">
+        <h3><span lang="hu">Február 7., vasárnap</span><span lang="en">7 Feb, Sunday</span></h3>
+        <p><span lang="hu">Napközben, főleg délután táncórák, utána practica (pontos időpontok később)</span><span lang="en">During the day, mainly in the afternoon: classes, followed by practica (exact times to follow)</span></p>
+      </div>
+    </div>
+    <p class="note"><span lang="hu">A programváltozás jogát fenntartjuk.</span><span lang="en">We hold the right to change the program.</span></p>
+  </div>
+</section>
+
+<section class="venue" id="helyszin">
+  <div class="wrap">
+    <h2><span lang="hu">Helyszín</span><span lang="en">Venue</span></h2>
+    <ul>
+      <li>📍 Víg1, 1137 Budapest, Vígszínház utca 1.</li>
+      <li lang="hu">👟 Viselj váltócipőt, hogy tiszta parketten táncolhassunk!</li>
+      <li lang="en">👟 Please bring indoor dance shoes, so we can dance on a clean parquet floor!</li>
+      <li lang="hu">👚 Van öltöző.</li>
+      <li lang="en">👚 There is a changing room.</li>
+      <li lang="hu">🚰 Poharakat és vizet a pulton találsz.</li>
+      <li lang="en">🚰 You can find cups and water at the counter.</li>
+      <li lang="hu">🍪 Büfé, bár nincsen, így ha valamit ropogtanál, megosztanál társaiddal, akkor kérjük, hozd magaddal, és az előtérben fogyaszd!</li>
+      <li lang="en">🍪 There is no buffet, so if you would like to snack on something or share it with others, please bring it with you and eat it in the lobby!</li>
+      <li lang="hu">🙏 Köszönjük! ♥</li>
+      <li lang="en">🙏 Thank you! ♥</li>
+    </ul>
+  </div>
+</section>
+
+<section id="jegyek">
+  <div class="wrap">
+    <h2><span lang="hu">Belépők &amp; árak</span><span lang="en">Passes &amp; prices</span></h2>
+    <p class="lead"><span lang="hu">A Full Pass a teljes hétvégét tartalmazza: az összes órát és mindkét bulit. Az egyes szinteknél a darabszám a maximum, ami az adott áron elérhető.</span><span lang="en">The Full Pass includes all classes and both parties. The number for each tier is the maximum available at that price.</span></p>
+    <ul class="tiers">
+      <li class="now"><span class="name">CHRISTMAS PASS<span class="sub"><span lang="hu">dec. 24-ig jelentkezve és utalva, max. 8 db</span><span lang="en">register and pay by 24 Dec, max. 8 passes</span></span></span><span class="price">34 000 Ft</span></li>
+      <li><span class="name">SUPER EARLY BIRD Full Pass<span class="sub"><span lang="hu">jan. 2-ig, max. 10 db</span><span lang="en">until 2 Jan, max. 10 passes</span></span></span><span class="price">37 500 Ft</span></li>
+      <li><span class="name">EARLY BIRD Full Pass<span class="sub"><span lang="hu">jan. 16-ig</span><span lang="en">until 16 Jan</span></span></span><span class="price">41 000 Ft</span></li>
+      <li><span class="name">REGULAR Full Pass<span class="sub"><span lang="hu">jan. 31-ig</span><span lang="en">until 31 Jan</span></span></span><span class="price">45 000 Ft</span></li>
+      <li><span class="name">LAST MINUTE</span><span class="price">48 500 Ft</span></li>
+      <li><span class="name">AT THE DOOR</span><span class="price">51 000 Ft</span></li>
+    </ul>
+    <p class="note"><span lang="hu">★ PARTY PASS és PARTY JEGYEK a jelentkezésektől függően lesznek meghirdetve a helyszín befogadóképességének függvényében.</span><span lang="en">★ PARTY PASS and PARTY TICKETS will be announced depending on the registrations and the capacity of the venue.</span></p>
+  </div>
+</section>
+
+<section class="reg" id="regisztracio">
+  <div class="wrap">
+    <h2><span lang="hu">Regisztráció és fizetés</span><span lang="en">Registration &amp; payment</span></h2>
+
+    <div class="box">
+      <h3>CHRISTMAS PASS &amp; Super Early Bird</h3>
+      <p><span lang="hu">Töltsd ki a regisztrációs űrlapot, és a jegyárat utalással egyenlítsd ki.</span><span lang="en">Fill in the registration form and pay the ticket price by bank transfer.</span></p>
+      <p><a class="btn" href="https://tally.so/r/LDGxBv" rel="noopener"><span lang="hu">Regisztrációs űrlap</span><span lang="en">Registration form</span></a></p>
+    </div>
+
+    <div class="box">
+      <h3>Early Bird, Regular <span lang="hu">és külföldi vendégeknek</span><span lang="en">and international guests</span></h3>
+      <p><span lang="hu">A jegyet a CoolTix oldalán vásárolhatod meg. A link hamarosan itt lesz.</span><span lang="en">Buy your pass on CoolTix. The link will be here soon.</span></p>
+    </div>
+
+    <ul>
+      <li><span lang="hu">★ Promókód: ha van, add meg a regisztrációkor a kedvezményért.</span><span lang="en">★ Promo code: if you have one, enter it at registration to get your discount.</span></li>
+      <li><span lang="hu">★ Szeretnél csoportot szervezni kedvezményért? Jelentkezz Mesmes Zouknál üzenetben vagy az <a href="mailto:events@mesmes.art">events@mesmes.art</a> címen promóternek, és kapsz egy saját promókódot.</span><span lang="en">★ Would you like to organize a group and get something in return? Message Mesmes Zouk or write to <a href="mailto:events@mesmes.art">events@mesmes.art</a> to apply as a promoter and get your own promo code.</span></li>
+      <li><span lang="hu">★ Kérdés esetén írj Mesmesnek az <a href="mailto:events@mesmes.art">events@mesmes.art</a> címre.</span><span lang="en">★ If you have any questions, write to Mesmes at <a href="mailto:events@mesmes.art">events@mesmes.art</a>.</span></li>
+      <li class="small-print"><span lang="hu">★ Visszatérítés nincsen, azonban szükség esetén átírathatod a belépődet egy másik személyre, aki még nem regisztrált.</span><span lang="en">★ No refund, but you can transfer your pass to another person who has not registered yet.</span></li>
+      <li class="small-print"><span lang="hu">★ A regisztrációddal elfogadod, hogy a szervezők fényképeket és videókat készítsenek rólad, és azokat későbbi események hirdetéséhez felhasználják.</span><span lang="en">★ With your registration you agree that the organizers may take photos and videos of you and use them to promote future events.</span></li>
+      <li class="small-print"><span lang="hu">★ A regisztráció mindaddig nyitott mindenki számára, amíg a vezető-követő arányt megfelelőnek találjuk.</span><span lang="en">★ Registration is open to everybody as long as we find the leader-follower ratio balanced.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="note-lines">♫ ♪ ♫</div>
+    <p><span lang="hu">Gyere és kapcsolódj (ki)! Meghívni, megosztani ér! ;)</span><span lang="en">Come &amp; Connect (and unwind)! Inviting and sharing is worth it! ;)</span></p>
+    <p><span lang="hu">Szeretettel!</span><span lang="en">With Love!</span></p>
+    <p class="sig">Mesmes / Zouk Amigos Budapest</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement, KEY="bf-lang", lang=null;
+  try{ lang=localStorage.getItem(KEY); }catch(e){}
+  if(lang!=="hu"&&lang!=="en"){
+    var q=(location.search.match(/[?&]lang=(hu|en)/)||[])[1];
+    lang=q||((navigator.language||"hu").toLowerCase().indexOf("hu")===0?"hu":"en");
+  }
+  function set(l){ html.lang=l; try{localStorage.setItem(KEY,l);}catch(e){} }
+  set(lang);
+  window.addEventListener("load",function(){
+    var p=document.getElementById("people");
+    if(p&&!p.querySelector("figure")) p.remove();
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click",function(){ set(b.getAttribute("data-set")); });
+  });
+})();
+</script>
 </body>
 </html>

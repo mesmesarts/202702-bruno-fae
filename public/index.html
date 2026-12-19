@@ -59,6 +59,7 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 
 section{padding:56px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;line-height:1.2}
+.muted{color:var(--muted)}
 section h2::before{content:"★ ";color:var(--accent)}
 .lead{font-size:1.08em}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px;max-width:640px}
@@ -218,11 +219,19 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
     <ul>
       <li><span lang="hu">★ Promókód: ha van, add meg a regisztrációkor a kedvezményért.</span><span lang="en">★ Promo code: if you have one, enter it at registration to get your discount.</span></li>
       <li><span lang="hu">★ Szeretnél csoportot szervezni kedvezményért? Jelentkezz Mesmes Zouknál üzenetben vagy az <a href="mailto:events@mesmes.art">events@mesmes.art</a> címen promóternek, és kapsz egy saját promókódot.</span><span lang="en">★ Would you like to organize a group and get something in return? Message Mesmes at <a href="mailto:events@mesmes.art">events@mesmes.art</a> to apply as a promoter and get your own promo code.</span></li>
-      <li><span lang="hu">★ Kérdés esetén írj Mesmesnek az <a href="mailto:events@mesmes.art">events@mesmes.art</a> címre.</span><span lang="en">★ If you have any questions, write to Mesmes at <a href="mailto:events@mesmes.art">events@mesmes.art</a>.</span></li>
       <li class="small-print"><span lang="hu">★ Visszatérítés nincsen, azonban szükség esetén átírathatod a belépődet egy másik személyre, aki még nem regisztrált.</span><span lang="en">★ No refund, but you can transfer your pass to another person who has not registered yet.</span></li>
       <li class="small-print"><span lang="hu">★ A regisztrációddal elfogadod, hogy a szervezők fényképeket és videókat készítsenek rólad, és azokat későbbi események hirdetéséhez felhasználják.</span><span lang="en">★ With your registration you agree that the organizers may take photos and videos of you and use them to promote future events.</span></li>
       <li class="small-print"><span lang="hu">★ A regisztráció mindaddig nyitott mindenki számára, amíg a vezető-követő arányt megfelelőnek találjuk.</span><span lang="en">★ Registration is open to everybody as long as we find the leader-follower ratio balanced.</span></li>
     </ul>
+  </div>
+</section>
+
+<section id="kapcsolat">
+  <div class="wrap">
+    <h2><span lang="hu">Kapcsolat</span><span lang="en">Contact</span></h2>
+    <p class="muted"><span lang="hu">Kérdésed van? Írj nekünk, és hamarosan válaszolok.</span><span lang="en">Any questions? Send a message and I'll get back to you soon.</span></p>
+    <iframe data-tally-src="https://tally.so/embed/X5GAZV?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="380" frameborder="0" marginheight="0" marginwidth="0" title="Contact"></iframe>
+    <p class="muted"><a href="https://tally.so/r/X5GAZV" target="_blank" rel="noopener"><span lang="hu">Megnyitás új lapon</span><span lang="en">Open in a new tab</span></a></p>
   </div>
 </section>
 
@@ -232,9 +241,11 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
     <p><span lang="hu">Gyere és kapcsolódj (ki)! Meghívni, megosztani ér! ;)</span><span lang="en">Come &amp; Connect! Inviting and sharing is worth it! ;)</span></p>
     <p><span lang="hu">Szeretettel!</span><span lang="en">With Love!</span></p>
     <p class="sig">Mesmes / Zouk Amigos Budapest</p>
+    <p><span lang="hu">Készült ♥-vel – Mesmes Arts © 2026–2027</span><span lang="en">Made with ♥ by Mesmes Arts © 2026–2027</span></p>
   </div>
 </footer>
 
+<script async src="https://tally.so/widgets/embed.js"></script>
 <script>
 (function(){
   var html=document.documentElement, KEY="bf-lang", lang=null;

@@ -4,4 +4,4 @@
 - `originals/` – eredeti, nagy fotók (nem kerülnek az éles oldalra)
 - `public/img/` – a weben használható, kicsinyített képek
 
-Cél URL: weekender.brazilzouk.hu
+Cél URL: weekender.zoukspirit.com

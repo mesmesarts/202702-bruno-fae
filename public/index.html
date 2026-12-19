@@ -51,6 +51,12 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 .hero .when{font-size:clamp(19px,3vw,26px);margin:0 0 6px}
 .hero .where{color:var(--muted);margin:0 0 28px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.sky{display:block;width:100%;max-width:1200px;height:auto;margin:0 auto;opacity:.5;pointer-events:none}
+.hero .sky-wrap{position:absolute;left:0;right:0;bottom:0;z-index:0;overflow:hidden}
+.hero .sky-wrap .sky{width:1200px;max-width:none;margin-left:50%;transform:translateX(-50%)}
+@media(min-width:761px){.hero .sky-wrap .sky{transform:translateX(-62%)}}
+.hero .hero-grid{position:relative;z-index:1}
+footer .sky{max-width:760px;margin-bottom:18px}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
 .hero-img{align-self:center;justify-self:center;max-width:400px;width:100%}
 .hero-img img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
@@ -111,6 +117,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="bpg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#a06cff"/><stop offset=".5" stop-color="#e2557a"/><stop offset="1" stop-color="#f2b441"/></linearGradient><symbol id="bp" viewBox="0 0 1200 165"><path d="M0,150H1200M0,158H260M340,158H520M600,158H800M880,158H1200M300,128H900M300,132H900M484,150V70M516,150V70M479,70H521M479,64H521M479,64V70M521,64V70M488,64V58H512V64M494,58V52H506V58M492,128V112a8,8 0 0 1 16,0V128M484,96H516M684,150V70M716,150V70M679,70H721M679,64H721M679,64V70M721,64V70M688,64V58H712V64M694,58V52H706V58M692,128V112a8,8 0 0 1 16,0V128M684,96H716M500,64Q600,128 700,64M500,64Q400,92 300,128M700,64Q800,92 900,128M516.7,73.8V128M533.3,81.8V128M550.0,88.0V128M566.7,92.4V128M583.3,95.1V128M600.0,96.0V128M616.7,95.1V128M633.3,92.4V128M650.0,88.0V128M666.7,81.8V128M683.3,73.8V128M480.0,69.7V128M720.0,69.7V128M460.0,75.5V128M740.0,75.5V128M440.0,81.5V128M760.0,81.5V128M420.0,87.7V128M780.0,87.7V128M400.0,94.0V128M800.0,94.0V128M380.0,100.5V128M820.0,100.5V128M360.0,107.1V128M840.0,107.1V128M340.0,113.9V128M860.0,113.9V128M320.0,120.9V128M880.0,120.9V128M0,126C50,122 110,104 165,102L250,102C282,104 294,130 312,150M64,102V90H246V102M64,90H246M100,90V82H118V90M192,90V82H210V90M143,90V76H167V90M143,76a12,12 0 0 1 24,0M155,64V48M150,54H160M78,102V96M88,102V96M98,102V96M214,102V96M224,102V96M234,102V96M0,126V112L18,106L30,112V126M900,150V134H930V128H960V134H990V150M1010,150V108H1070V150M1010,108H1070M1022,108V98H1058V108M1022,98a18,18 0 0 1 36,0M1040,80V64M1035,70H1045M1010,128V118h-6V128M1070,128V118h6V128M1070,150V136H1100V130H1130V138H1160V132H1200V150" fill="none" stroke="url(#bpg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol></defs></svg>
 
 <header class="top">
   <div class="wrap">
@@ -124,6 +131,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
 </header>
 
 <div class="hero">
+  <div class="sky-wrap" aria-hidden="true"><svg class="sky" viewBox="0 0 1200 165"><use href="#bp"/></svg></div>
   <div class="wrap hero-grid">
     <div class="hero-text">
       <div class="kicker"><span lang="hu">Brazil zouk hétvége</span><span lang="en">Brazilian Zouk Weekend</span></div>
@@ -266,6 +274,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
 
 <footer>
   <div class="wrap">
+    <svg class="sky" viewBox="0 0 1200 165" aria-hidden="true"><use href="#bp"/></svg>
     <div class="note-lines">♫ ♪ ♫</div>
     <p><span lang="hu">Gyere és kapcsolódj (ki)! Meghívni, megosztani ér! ;)</span><span lang="en">Come &amp; Connect! Inviting and sharing is worth it! ;)</span></p>
     <p><span lang="hu">Szeretettel!</span><span lang="en">With Love!</span></p>

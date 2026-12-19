@@ -55,6 +55,13 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 .gallery img{width:100%;aspect-ratio:2/3;object-fit:cover}
 @media(max-width:560px){.gallery{gap:10px}}
 
+.djs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,240px));gap:16px;margin:0}
+.djs figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.djs img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.djs figcaption{padding:10px 14px;font-weight:700}
+.djs figcaption small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.djs .more{border:1px dashed var(--muted);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;color:var(--muted);padding:16px}
+@media(max-width:560px){.djs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 section{padding:56px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;line-height:1.2}
 .muted{color:var(--muted)}
@@ -171,6 +178,16 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
       </div>
     </div>
     <p class="note"><span lang="hu">A programváltozás jogát fenntartjuk.</span><span lang="en">We hold the right to change the program.</span></p>
+  </div>
+</section>
+
+<section id="djk">
+  <div class="wrap">
+    <h2><span lang="hu">DJ-k</span><span lang="en">DJs</span></h2>
+    <div class="djs">
+      <figure><img src="img/dj-mesmes.jpg" alt="DJ Mesmes" loading="lazy" onerror="this.parentNode.remove()"><figcaption>DJ Mesmes<small>Zouk Amigos Budapest</small></figcaption></figure>
+      <div class="more"><span lang="hu">További DJ-k hamarosan</span><span lang="en">More DJs to be announced</span></div>
+    </div>
   </div>
 </section>
 

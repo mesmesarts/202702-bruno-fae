@@ -60,6 +60,8 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 section{padding:56px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;line-height:1.2}
 .muted{color:var(--muted)}
+.tally-card{background:#fbf8f3;border-radius:16px;overflow:hidden;padding:8px 0}
+.tally-card iframe{display:block}
 section[id]{scroll-margin-top:24px}
 .tiers li[data-go]{cursor:pointer}
 .tiers li[data-go]:hover{filter:brightness(1.06)}
@@ -233,7 +235,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
   <div class="wrap">
     <h2><span lang="hu">Kapcsolat</span><span lang="en">Contact</span></h2>
     <p class="muted"><span lang="hu">Kérdésed van? Írj nekünk, és hamarosan válaszolok.</span><span lang="en">Any questions? Send a message and I'll get back to you soon.</span></p>
-    <iframe data-tally-src="https://tally.so/embed/X5GAZV?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="380" frameborder="0" marginheight="0" marginwidth="0" title="Contact"></iframe>
+    <div class="tally-card"><iframe data-tally-src="https://tally.so/embed/X5GAZV?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="380" frameborder="0" marginheight="0" marginwidth="0" title="Contact"></iframe></div>
     <p class="muted"><a href="https://tally.so/r/X5GAZV" target="_blank" rel="noopener"><span lang="hu">Megnyitás új lapon</span><span lang="en">Open in a New Tab</span></a></p>
   </div>
 </section>

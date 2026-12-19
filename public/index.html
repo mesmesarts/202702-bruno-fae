@@ -61,6 +61,8 @@ section{padding:56px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;line-height:1.2}
 .muted{color:var(--muted)}
 section[id]{scroll-margin-top:24px}
+.tiers li[data-go]{cursor:pointer}
+.tiers li[data-go]:hover{filter:brightness(1.06)}
 section h2::before{content:"★ ";color:var(--accent)}
 .lead{font-size:1.08em}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px;max-width:640px}
@@ -191,7 +193,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
     <h2><span lang="hu">Belépők &amp; árak</span><span lang="en">Passes &amp; Prices</span></h2>
     <p class="lead"><span lang="hu">A Full Pass a teljes hétvégét tartalmazza: az összes órát és mindkét bulit. Az egyes szinteknél a darabszám a maximum, ami az adott áron elérhető.</span><span lang="en">The Full Pass includes all classes and both parties. The number for each tier is the maximum available at that price.</span></p>
     <ul class="tiers">
-      <li class="now"><span class="name">CHRISTMAS PASS<span class="sub"><span lang="hu">dec. 24-ig jelentkezve és utalva, max. 8 db</span><span lang="en">register and pay by 24 Dec, max. 8 passes</span></span></span><span class="price">34 000 Ft</span></li>
+      <li class="now" role="link" tabindex="0" data-go="regisztracio"><span class="name">CHRISTMAS PASS<span class="sub"><span lang="hu">dec. 24-ig jelentkezve és utalva, max. 8 db</span><span lang="en">register and pay by 24 Dec, max. 8 passes</span></span></span><span class="price">34 000 Ft</span></li>
       <li><span class="name">SUPER EARLY BIRD Full Pass<span class="sub"><span lang="hu">jan. 2-ig, max. 10 db</span><span lang="en">until 2 Jan, max. 10 passes</span></span></span><span class="price">37 500 Ft</span></li>
       <li><span class="name">EARLY BIRD Full Pass<span class="sub"><span lang="hu">jan. 16-ig</span><span lang="en">until 16 Jan</span></span></span><span class="price">41 000 Ft</span></li>
       <li><span class="name">REGULAR Full Pass<span class="sub"><span lang="hu">jan. 31-ig</span><span lang="en">until 31 Jan</span></span></span><span class="price">45 000 Ft</span></li>
@@ -265,6 +267,12 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
     b.addEventListener("click",function(){ set(b.getAttribute("data-set")); });
   });
 })();
+
+document.querySelectorAll('[data-go]').forEach(function(el){
+  function go(){var t=document.getElementById(el.getAttribute('data-go'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'','#'+t.id)}catch(e){}}}
+  el.addEventListener('click',function(e){if(e.target.closest('a'))return;go()});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
 </script>
 </body>
 </html>

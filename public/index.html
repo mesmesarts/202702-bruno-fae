@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#14101f">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314101f'/%3E%3Cpath d='M16 18h32L20 46h28' fill='none' stroke='%23f2b441' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>(function(){try{var l=null;try{l=localStorage.getItem("bf-lang")}catch(e){}if(l!=="hu"&&l!=="en"){var q=(location.search.match(/[?&]lang=(hu|en)/)||[])[1];l=q||((navigator.language||"hu").toLowerCase().indexOf("hu")===0?"hu":"en")}document.documentElement.lang=l}catch(e){}})();</script>
 <style>
 :root{
   --bg:#14101f; --bg2:#1c1730; --card:#221c3a; --text:#f1edf7; --muted:#b9b1cc;
@@ -50,18 +51,19 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 .hero-img{align-self:center;justify-self:center;max-width:400px;width:100%}
 .hero-img img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 @media(max-width:760px){.hero h1{font-size:clamp(22px,7.4vw,44px)}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-img{max-width:340px}}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 0;max-width:640px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px auto 0;max-width:640px}
 .gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.gallery img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.gallery img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center}
 @media(max-width:560px){.gallery{gap:10px}}
 
-.djs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,240px));gap:16px;margin:0}
+.djs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0}
+.djs>*{width:240px;max-width:100%}
 .djs figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.djs img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.djs figcaption{padding:10px 14px;font-weight:700}
+.djs img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+.djs figcaption{padding:10px 14px;font-weight:700;text-align:center}
 .djs figcaption small{display:block;font-weight:400;color:var(--muted);font-size:14px}
 .djs .more{border:1px dashed var(--muted);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;color:var(--muted);padding:16px}
-@media(max-width:560px){.djs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:560px){.djs{gap:10px}.djs>*{width:calc(50% - 5px)}}
 section{padding:56px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;line-height:1.2}
 .muted{color:var(--muted)}
@@ -72,10 +74,10 @@ section[id]{scroll-margin-top:24px}
 .tiers li[data-go]:hover{filter:brightness(1.06)}
 section h2::before{content:"★ ";color:var(--accent)}
 .lead{font-size:1.08em}
-.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px;max-width:640px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 auto 28px;max-width:640px}
 .people figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.people img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.people figcaption{padding:10px 14px;font-weight:700}
+.people img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+.people figcaption{padding:10px 14px;font-weight:700;text-align:center}
 @media(max-width:560px){.people{grid-template-columns:1fr 1fr;gap:10px}.hide-sm{display:none}header.top .wrap{gap:8px}header.top .brand{font-size:13.5px;letter-spacing:0}.lang button{padding:5px 9px;font-size:13px}.btn.small{padding:7px 12px;font-size:13px}}
 
 .days{display:grid;gap:14px}
@@ -136,8 +138,8 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
   <div class="wrap">
     <h2><span lang="hu">Bruno &amp; Fae</span><span lang="en">Bruno &amp; Fae</span></h2>
     <div class="people" id="people">
-      <figure><img src="img/bruno.jpg" alt="Bruno" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Bruno</figcaption></figure>
-      <figure><img src="img/fae.jpg" alt="Fae" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Fae</figcaption></figure>
+      <figure><img src="img/bruno.jpg" width="800" height="1200" alt="Bruno" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Bruno</figcaption></figure>
+      <figure><img src="img/fae.jpg" width="800" height="1200" alt="Fae" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Fae</figcaption></figure>
     </div>
 
     <div lang="hu">
@@ -153,8 +155,8 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
       <p>They are known in the zouk community for quality, well-structured classes that break down moves and dance concepts so that dancers of any level can master them. They teach technique-based workshops tailored to each level.</p>
     </div>
     <div class="gallery" id="gallery">
-      <figure><img src="img/bruno-fae-promo1.jpg" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
-      <figure><img src="img/bruno-fae-promo2.jpg" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
+      <figure><img src="img/bruno-fae-promo1.jpg" width="800" height="1200" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
+      <figure><img src="img/bruno-fae-promo2.jpg" width="800" height="1200" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
     </div>
   </div>
 </section>
@@ -185,7 +187,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
   <div class="wrap">
     <h2><span lang="hu">DJ-k</span><span lang="en">DJs</span></h2>
     <div class="djs">
-      <figure><img src="img/dj-mesmes.jpg" alt="DJ Mesmes" loading="lazy" onerror="this.parentNode.remove()"><figcaption>DJ Mesmes<small>Zouk Amigos Budapest</small></figcaption></figure>
+      <figure><img src="img/dj-mesmes.jpg" width="800" height="1200" alt="DJ Mesmes" loading="lazy" onerror="this.parentNode.remove()"><figcaption>DJ Mesmes<small>Zouk Amigos Budapest</small><small><a href="https://dj.mesmes.art" target="_blank" rel="noopener">dj.mesmes.art</a></small></figcaption></figure>
       <div class="more"><span lang="hu">További DJ-k hamarosan</span><span lang="en">More DJs to be announced</span></div>
     </div>
   </div>

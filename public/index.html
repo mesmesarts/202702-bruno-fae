@@ -8,6 +8,8 @@
 <meta property="og:title" content="Bruno & Fae Zouk Weekender – Budapest 2027">
 <meta property="og:description" content="2027. február 5–7., Víg1, Budapest · 5–7 February 2027, Budapest">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://weekender.brazilzouk.hu/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14101f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314101f'/%3E%3Cpath d='M16 18h32L20 46h28' fill='none' stroke='%23f2b441' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -46,14 +48,20 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 .hero .when{font-size:clamp(19px,3vw,26px);margin:0 0 6px}
 .hero .where{color:var(--muted);margin:0 0 28px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-img{margin-top:36px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.hero-img img{width:100%;height:auto}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.hero-img img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-img{max-width:340px}}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 0;max-width:640px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.gallery img{width:100%;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:560px){.gallery{gap:10px}}
 
 section{padding:56px 0;border-bottom:1px solid var(--line)}
 section h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;line-height:1.2}
 section h2::before{content:"★ ";color:var(--accent)}
 .lead{font-size:1.08em}
-.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px;max-width:640px}
 .people figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .people img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .people figcaption{padding:10px 14px;font-weight:700}
@@ -98,16 +106,18 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
 </header>
 
 <div class="hero">
-  <div class="wrap">
-    <div class="kicker"><span lang="hu">Brazil zouk hétvége</span><span lang="en">Brazilian zouk weekend</span></div>
-    <h1>Bruno &amp; Fae<br>Zouk Weekender</h1>
-    <p class="when"><span lang="hu">2027. február 5–7. · Budapest</span><span lang="en">5–7 February 2027 · Budapest</span></p>
-    <p class="where">Víg1, 1137 Budapest, Vígszínház utca 1.</p>
-    <div class="cta">
-      <a class="btn" href="#regisztracio"><span lang="hu">Jegyek és regisztráció</span><span lang="en">Passes &amp; registration</span></a>
-      <a class="btn ghost" href="#program"><span lang="hu">Program</span><span lang="en">Program</span></a>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="kicker"><span lang="hu">Brazil zouk hétvége</span><span lang="en">Brazilian zouk weekend</span></div>
+      <h1>Bruno &amp; Fae<br>Zouk Weekender</h1>
+      <p class="when"><span lang="hu">2027. február 5–7. · Budapest</span><span lang="en">5–7 February 2027 · Budapest</span></p>
+      <p class="where">Víg1, 1137 Budapest, Vígszínház utca 1.</p>
+      <div class="cta">
+        <a class="btn" href="#regisztracio"><span lang="hu">Jegyek és regisztráció</span><span lang="en">Passes &amp; registration</span></a>
+        <a class="btn ghost" href="#program"><span lang="hu">Program</span><span lang="en">Program</span></a>
+      </div>
     </div>
-    <div class="hero-img"><img src="img/hero.jpg" alt="Bruno &amp; Fae" onerror="this.parentNode.remove()"></div>
+    <div class="hero-img"><img src="img/hero.jpg" alt="Bruno &amp; Fae" width="900" height="1350" fetchpriority="high" onerror="this.parentNode.remove()"></div>
   </div>
 </div>
 
@@ -115,8 +125,8 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
   <div class="wrap">
     <h2><span lang="hu">Bruno &amp; Fae</span><span lang="en">Bruno &amp; Fae</span></h2>
     <div class="people" id="people">
-      <figure><img src="img/bruno.jpg" alt="Bruno" onerror="this.parentNode.remove()"><figcaption>Bruno</figcaption></figure>
-      <figure><img src="img/fae.jpg" alt="Fae" onerror="this.parentNode.remove()"><figcaption>Fae</figcaption></figure>
+      <figure><img src="img/bruno.jpg" alt="Bruno" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Bruno</figcaption></figure>
+      <figure><img src="img/fae.jpg" alt="Fae" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Fae</figcaption></figure>
     </div>
 
     <div lang="hu">
@@ -130,6 +140,10 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
       <p>They started dancing together in Los Angeles in November 2015 and have since taught and performed at major events across the USA and internationally. They took 1st and 2nd place in Jack &amp; Jill at the Brazilian Zouk World Championships and were featured in the Hollywood production of the movie “Fences”.</p>
       <p>Fae has a background in classical ballet, modern, contemporary and commercial jazz, as well as hip hop and heels choreography, and she is an All-Star west coast swing dancer. Bruno is trained in hip hop, salsa, kizomba and of course Brazilian zouk, and has been part of the social dance scene of his hometown Braga, Portugal since he was 14.</p>
       <p>They are known in the zouk community for quality, well-structured classes that break down moves and dance concepts so that dancers of any level can master them. They teach technique-based workshops tailored to each level.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure><img src="img/promo1.jpg" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
+      <figure><img src="img/promo2.jpg" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
     </div>
   </div>
 </section>

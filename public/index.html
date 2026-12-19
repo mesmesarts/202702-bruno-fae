@@ -12,20 +12,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14101f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314101f'/%3E%3Cpath d='M16 18h32L20 46h28' fill='none' stroke='%23f2b441' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('bf-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 :root{
   --bg:#14101f; --bg2:#1c1730; --card:#221c3a; --text:#f1edf7; --muted:#b9b1cc;
   --accent:#f2b441; --accent2:#e2557a; --line:rgba(255,255,255,.12); --btn-text:#1a1305;
 }
 @media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){ --bg:#fbf8f3; --bg2:#f2ece2; --card:#ffffff; --text:#221c2e; --muted:#5f5873;
+  :root{ --bg:#fbf8f3; --bg2:#f2ece2; --card:#ffffff; --text:#221c2e; --muted:#5f5873;
     --accent:#b9770e; --accent2:#c23b63; --line:rgba(0,0,0,.12); --btn-text:#ffffff; }
 }
-:root[data-theme="light"]{ --bg:#fbf8f3; --bg2:#f2ece2; --card:#ffffff; --text:#221c2e; --muted:#5f5873;
-  --accent:#b9770e; --accent2:#c23b63; --line:rgba(0,0,0,.12); --btn-text:#ffffff; }
-.theme-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);width:34px;height:34px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.theme-btn:hover{border-color:var(--accent)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -102,7 +97,6 @@ section h2::before{content:"★ ";color:var(--accent)}
 footer{padding:40px 0 60px;color:var(--muted);text-align:center}
 footer .sig{color:var(--text);font-weight:700}
 footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
-@media(max-width:400px){header.top .wrap{gap:6px}header.top .brand{font-size:12px}.theme-btn{width:30px;height:30px;font-size:14px}.lang button{padding:5px 7px;font-size:12px}.btn.small{padding:6px 10px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -114,7 +108,6 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
       <button type="button" data-set="hu">HU</button>
       <button type="button" data-set="en">EN</button>
     </div>
-    <button type="button" class="theme-btn" id="themeBtn" aria-label="Téma / Theme" title="Téma / Theme">◐</button>
     <a class="btn small" href="#regisztracio"><span lang="hu">Regisztráció</span><span lang="en">Register</span></a>
   </div>
 </header>
@@ -283,15 +276,6 @@ document.querySelectorAll('[data-go]').forEach(function(el){
   el.addEventListener('click',function(e){if(e.target.closest('a'))return;go()});
   el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 });
-</script>
-<script>
-(function(){
-  var html=document.documentElement,btn=document.getElementById("themeBtn"),mq=window.matchMedia("(prefers-color-scheme: light)");
-  function cur(){var t=html.getAttribute("data-theme");return t||(mq.matches?"light":"dark");}
-  function paint(){var d=cur()==="dark";btn.textContent=d?"☀":"☾";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#14101f":"#fbf8f3");}
-  btn.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";html.setAttribute("data-theme",n);try{localStorage.setItem("bf-theme",n)}catch(e){}paint();});
-  paint();
-})();
 </script>
 </body>
 </html>

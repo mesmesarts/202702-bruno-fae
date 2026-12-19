@@ -49,8 +49,8 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 .hero .where{color:var(--muted);margin:0 0 28px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.hero-img{align-self:end}
-.hero-img img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.hero-img{align-self:end;justify-self:center;max-width:400px;width:100%}
+.hero-img img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-img{max-width:340px}}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 0;max-width:640px}
 .gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
@@ -118,7 +118,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
         <a class="btn ghost" href="#program"><span lang="hu">Program</span><span lang="en">Program</span></a>
       </div>
     </div>
-    <div class="hero-img"><img src="img/hero-cutout.webp" alt="Bruno &amp; Fae" width="1000" height="1500" fetchpriority="high" onerror="this.parentNode.remove()"></div>
+    <div class="hero-img"><img src="img/hero-cutout.webp" alt="Bruno &amp; Fae" width="779" height="1530" fetchpriority="high" onerror="this.parentNode.remove()"></div>
   </div>
 </div>
 

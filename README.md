@@ -1,4 +1,4 @@
-# Bruno & Fae Zouk Weekender – 2027. február 5–7., Budapest
+# Bruno & Fae Zouk Weekender – 2027. február 6–7., Budapest
 
 - `public/` – az élesen kiszolgált oldal (Cloudflare Pages build output directory: `public`)
 - `originals/` – eredeti, nagy fotók (nem kerülnek az éles oldalra)

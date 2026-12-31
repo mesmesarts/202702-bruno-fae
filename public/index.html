@@ -60,14 +60,20 @@ html[lang="hu"] .lang [data-set="hu"], html[lang="en"] .lang [data-set="en"]{bac
 .hero .hero-grid{position:relative;z-index:1}
 footer .sky{max-width:760px;margin-bottom:18px}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.hero-img{align-self:center;justify-self:center;max-width:400px;width:100%}
+.hero-img{align-self:center;justify-self:center;max-width:400px;width:100%;aspect-ratio:779/1530}
 .hero-img img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 @media(max-width:760px){.hero h1{font-size:clamp(22px,6.6vw,44px)}.hero-grid{grid-template-columns:1fr;gap:28px}.hero-img{max-width:340px}}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px auto 0;max-width:640px}
-.gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.gallery img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center}
-@media(max-width:560px){.gallery{gap:10px}}
-
+.ph{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.ph>div{aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{padding:8px 12px;font-weight:700;text-align:center}
+.bio{display:grid;gap:0 32px;margin:0 0 28px}
+.bio-intro{grid-template-columns:1fr 300px;grid-template-areas:"lead pic" "more pic";grid-template-rows:auto 1fr}
+.bio-intro .a-lead{grid-area:lead}.bio-intro .a-more{grid-area:more}.bio-intro .ph{grid-area:pic;align-self:start;margin-top:18px}
+.bio-back{grid-template-columns:400px 1fr;align-items:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prog{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:center}
+@media(max-width:760px){.bio-intro{grid-template-columns:1fr;grid-template-areas:"lead" "pic" "more";grid-template-rows:auto}.bio-back,.prog{grid-template-columns:1fr;gap:16px}.bio-intro .ph,.prog .ph{width:100%;max-width:340px;justify-self:center;margin-top:0}.pair{width:100%;max-width:400px;justify-self:center;order:2}}
 .djs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0}
 .djs>*{width:240px;max-width:100%}
 .djs figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
@@ -86,11 +92,7 @@ section[id]{scroll-margin-top:24px}
 .tiers li[data-go]:hover{filter:brightness(1.06)}
 section h2::before{content:"★ ";color:var(--accent)}
 .lead{font-size:1.08em}
-.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 auto 28px;max-width:640px}
-.people figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.people img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
-.people figcaption{padding:10px 14px;font-weight:700;text-align:center}
-@media(max-width:560px){.people{grid-template-columns:1fr 1fr;gap:10px}.hide-sm{display:none}header.top .wrap{gap:8px}header.top .brand{font-size:13.5px;letter-spacing:0}.lang button{padding:5px 9px;font-size:13px}.btn.small{padding:7px 12px;font-size:13px}}
+@media(max-width:560px){.hide-sm{display:none}header.top .wrap{gap:8px}header.top .brand{font-size:13.5px;letter-spacing:0}.lang button{padding:5px 9px;font-size:13px}.btn.small{padding:7px 12px;font-size:13px}}
 
 .days{display:grid;gap:14px}
 .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
@@ -111,8 +113,9 @@ section h2::before{content:"★ ";color:var(--accent)}
 .venue li,.reg li{padding-left:2px}
 .reg .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
 .reg .box h3{margin:0 0 8px}
-.vids{margin:36px auto 0;max-width:880px}
-.vids h3{margin:0 0 18px;text-align:center;font-size:clamp(24px,4vw,34px);line-height:1.2}
+.vids{margin:72px auto 0;padding-top:32px;border-top:1px solid var(--line);max-width:880px}
+.vids h3{color:var(--accent);margin:0 0 22px;text-align:center;font-size:clamp(24px,4vw,34px);line-height:1.2}
+.vids h3::before{content:"★ "}.vids h3::after{content:" ★"}
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
 .yt{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000 center/cover no-repeat;cursor:pointer;aspect-ratio:9/16}
 .yt::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(20,16,31,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f2b441' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/30px no-repeat;border:2px solid var(--accent);transition:transform .15s}
@@ -125,6 +128,8 @@ dialog.vmodal::backdrop{background:rgba(10,8,18,.88)}
 .vmodal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vmodal .vx{position:absolute;right:-6px;top:-46px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px;line-height:1;cursor:pointer}
 .vmodal .vwrap{position:relative}
+#program,#jegyek{background:radial-gradient(900px 420px at 15% 0,color-mix(in srgb,var(--accent2) 24%,transparent),transparent),var(--bg2)}
+#csoport{background:radial-gradient(1200px 500px at 20% -10%,color-mix(in srgb,var(--accent2) 35%,transparent),transparent),radial-gradient(900px 500px at 100% 0,color-mix(in srgb,var(--accent) 25%,transparent),transparent),var(--bg2)}
 .venue-line{margin:0 0 22px;line-height:1.7}
 .small-print{color:var(--muted);font-size:.93em}
 
@@ -169,26 +174,30 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
 <section id="tanarok">
   <div class="wrap">
     <h2><span lang="hu">Bruno &amp; Fae</span><span lang="en">Bruno &amp; Fae</span></h2>
-    <div class="people" id="people">
-      <figure><img src="img/bruno.jpg" width="800" height="1200" alt="Bruno" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Bruno</figcaption></figure>
-      <figure><img src="img/fae.jpg" width="800" height="1200" alt="Fae" loading="lazy" onerror="this.parentNode.remove()"><figcaption>Fae</figcaption></figure>
+    <div class="bio bio-intro">
+      <div class="a-lead">
+        <p lang="hu" class="lead">Február elején Budapestre érkezik Bruno &amp; Fae, az Egyesült Államok egyik legmagasabban rangsorolt brazil zouk párosa. 2024-es brazil zouk világbajnokok a csapat kategóriában, számos Jack &amp; Jill verseny győztesei (az All-Star/Advanced szinteken), BZDC minősített bírók, valamint a denveri Elevation Zouk Festival és az orlandói Sunset Zouk Marathon szervezői.</p>
+        <p lang="en" class="lead">In early February, Bruno &amp; Fae are coming to Budapest. They are one of the highest-ranking Brazilian zouk couples in the USA: 2024 Brazilian Zouk World Champions in the Teams division, winners of numerous Jack &amp; Jill competitions (All-Star/Advanced), BZDC certified judges, and directors of the Elevation Zouk Festival in Denver and the Sunset Zouk Marathon in Orlando.</p>
+      </div>
+      <figure class="ph"><div><img src="img/bruno-fae-promo2.jpg" width="800" height="1200" alt="Bruno &amp; Fae" onerror="this.closest('figure').remove()"></div></figure>
+      <div class="a-more">
+        <p lang="hu">2015 novemberében kezdtek együtt táncolni Los Angelesben, azóta tanítottak és felléptek az USA nagy eseményein és nemzetközi fesztiválokon is. A Brazil Zouk World Championships versenyen 1. és 2. helyezést is elértek Jack &amp; Jillben, és feltűntek a Hollywoodban készült “Fences” című filmben is.</p>
+        <p lang="en">They started dancing together in Los Angeles in November 2015 and have since taught and performed at major events across the USA and internationally. They took 1st and 2nd place in Jack &amp; Jill at the Brazilian Zouk World Championships and were featured in the Hollywood production of the movie “Fences”.</p>
+      </div>
     </div>
-
-    <div lang="hu">
-      <p class="lead">Február elején Budapestre érkezik Bruno &amp; Fae, az Egyesült Államok egyik legmagasabban rangsorolt brazil zouk párosa. 2024-es brazil zouk világbajnokok a csapat kategóriában, számos Jack &amp; Jill verseny győztesei (az All-Star/Advanced szinteken), BZDC minősített bírók, valamint a denveri Elevation Zouk Festival és az orlandói Sunset Zouk Marathon szervezői.</p>
-      <p>2015 novemberében kezdtek együtt táncolni Los Angelesben, azóta tanítottak és felléptek az USA nagy eseményein és nemzetközi fesztiválokon is. A Brazil Zouk World Championships versenyen 1. és 2. helyezést is elértek Jack &amp; Jillben, és feltűntek a Hollywoodban készült “Fences” című filmben is.</p>
-      <p>Fae klasszikus balett, modern, kortárs és commercial jazz, hip-hop és heels koreográfiák háttérrel rendelkezik, emellett All-Star west coast swing táncos. Bruno hip-hop, salsa, kizomba és természetesen brazil zouk képzettségű, a portugáliai Braga társastáncos közösségében 14 éves kora óta otthonosan mozog.</p>
-      <p>Arról ismertek a zoukos közösségben, hogy minőségi, jól strukturált óráikon a mozdulatokat és a tánckoncepciókat bármilyen szinten könnyen elsajátíthatóvá bontják le. Technikai, szintre szabott workshopokat tartanak.</p>
+    <div class="bio bio-back">
+      <div class="pair">
+        <figure class="ph"><div><img src="img/fae.jpg" width="800" height="1200" alt="Fae" onerror="this.closest('figure').remove()"></div><figcaption>Fae</figcaption></figure>
+        <figure class="ph"><div><img src="img/bruno.jpg" width="800" height="1200" alt="Bruno" onerror="this.closest('figure').remove()"></div><figcaption>Bruno</figcaption></figure>
+      </div>
+      <div>
+        <p lang="hu">Fae klasszikus balett, modern, kortárs és commercial jazz, hip-hop és heels koreográfiák háttérrel rendelkezik, emellett All-Star west coast swing táncos. Bruno hip-hop, salsa, kizomba és természetesen brazil zouk képzettségű, a portugáliai Braga társastáncos közösségében 14 éves kora óta otthonosan mozog.</p>
+        <p lang="en">Fae has a background in classical ballet, modern, contemporary and commercial jazz, as well as hip hop and heels choreography, and she is an All-Star west coast swing dancer. Bruno is trained in hip hop, salsa, kizomba and of course Brazilian zouk, and has been part of the social dance scene of his hometown Braga, Portugal since he was 14.</p>
+      </div>
     </div>
-    <div lang="en">
-      <p class="lead">In early February, Bruno &amp; Fae are coming to Budapest. They are one of the highest-ranking Brazilian zouk couples in the USA: 2024 Brazilian Zouk World Champions in the Teams division, winners of numerous Jack &amp; Jill competitions (All-Star/Advanced), BZDC certified judges, and directors of the Elevation Zouk Festival in Denver and the Sunset Zouk Marathon in Orlando.</p>
-      <p>They started dancing together in Los Angeles in November 2015 and have since taught and performed at major events across the USA and internationally. They took 1st and 2nd place in Jack &amp; Jill at the Brazilian Zouk World Championships and were featured in the Hollywood production of the movie “Fences”.</p>
-      <p>Fae has a background in classical ballet, modern, contemporary and commercial jazz, as well as hip hop and heels choreography, and she is an All-Star west coast swing dancer. Bruno is trained in hip hop, salsa, kizomba and of course Brazilian zouk, and has been part of the social dance scene of his hometown Braga, Portugal since he was 14.</p>
-      <p>They are known in the zouk community for quality, well-structured classes that break down moves and dance concepts so that dancers of any level can master them. They teach technique-based workshops tailored to each level.</p>
-    </div>
-    <div class="gallery" id="gallery">
-      <figure><img src="img/bruno-fae-promo1.jpg" width="800" height="1200" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
-      <figure><img src="img/bruno-fae-promo2.jpg" width="800" height="1200" alt="Bruno &amp; Fae" loading="lazy" onerror="this.parentNode.remove()"></figure>
+    <div>
+      <p lang="hu">Arról ismertek a zoukos közösségben, hogy minőségi, jól strukturált óráikon a mozdulatokat és a tánckoncepciókat bármilyen szinten könnyen elsajátíthatóvá bontják le. Technikai, szintre szabott workshopokat tartanak.</p>
+        <p lang="en">They are known in the zouk community for quality, well-structured classes that break down moves and dance concepts so that dancers of any level can master them. They teach technique-based workshops tailored to each level.</p>
     </div>
     <div class="vids">
       <h3><span lang="hu">Nézd meg, hogyan táncolnak</span><span lang="en">Watch Them Dance</span></h3>
@@ -207,6 +216,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
   <div class="wrap">
     <h2><span lang="hu">Program</span><span lang="en">Program</span></h2>
     <p class="venue-line">📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=V%C3%ADg1+Kultur%C3%A1lis+%C3%A9s+Mozg%C3%A1sst%C3%BAdi%C3%B3+V%C3%ADgsz%C3%ADnh%C3%A1z+u.+1+Budapest" target="_blank" rel="noopener">Víg1 Kulturális és Mozgásstúdió · 1137 Budapest, Vígszínház u. 1.</a></p>
+    <div class="prog">
     <div class="days">
       <div class="day">
         <h3><span lang="hu">Február 5., péntek</span><span lang="en">5 Feb, Friday</span></h3>
@@ -222,6 +232,8 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
         <p><span class="t">13:00–17:00</span> <span lang="hu">Táncórák</span><span lang="en">Classes</span></p>
         <p><span class="t">17:00–19:00</span> <span lang="hu">Szabad tánc</span><span lang="en">Social dancing / practica</span></p>
       </div>
+    </div>
+    <figure class="ph"><div><img src="img/bruno-fae-promo1.jpg" width="800" height="1200" alt="Bruno &amp; Fae" onerror="this.closest('figure').remove()"></div></figure>
     </div>
     <p class="note"><span lang="hu">A programváltozás jogát fenntartjuk.</span><span lang="en">We hold the right to change the program.</span></p>
   </div>
@@ -239,7 +251,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
 <section id="jegyek">
   <div class="wrap">
     <h2><span lang="hu">Belépők &amp; árak</span><span lang="en">Passes &amp; Prices</span></h2>
-    <p class="lead"><span lang="hu">A Full Pass a teljes hétvégét tartalmazza: az összes órát és mindkét bulit. Az egyes szinteknél a darabszám a maximum, ami az adott áron elérhető.</span><span lang="en">The Full Pass includes all classes and both parties. The number for each tier is the maximum available at that price.</span></p>
+    <p class="lead"><span lang="hu">A Full Pass a teljes hétvégét tartalmazza: az összes órát, a szombati bulit és a vasárnapi szabad táncot. Az egyes szinteknél a darabszám a maximum, ami az adott áron elérhető.</span><span lang="en">The Full Pass includes all classes, the Saturday party and the Sunday social. The number for each tier is the maximum available at that price.</span></p>
     <ul class="tiers">
       <li class="out"><span class="name">CHRISTMAS PASS<span class="sub t-out"><span lang="hu">ELFOGYOTT</span><span lang="en">SOLD OUT</span></span></span><span class="price">34 000 Ft</span></li>
       <li class="now" role="link" tabindex="0" data-go="regisztracio"><span class="name">SUPER EARLY BIRD Full Pass<span class="sub"><span lang="hu">jan. 3-ig, max. 10 db</span><span lang="en">until 3 Jan, max. 10 passes</span></span></span><span class="price"><span lang="hu">37 500 Ft</span><span lang="en">€100 / 37 500 HUF</span></span></li>
@@ -298,8 +310,9 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
     <h2><span lang="hu">Kapcsolat</span><span lang="en">Contact</span></h2>
     <p class="muted"><span lang="hu">Kérdésed van? Írj nekünk, és hamarosan válaszolok.</span><span lang="en">Any questions? Send a message and I'll get back to you soon.</span></p>
     <div class="tally-card"><iframe data-tally-src="https://tally.so/embed/X5GAZV?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="380" frameborder="0" marginheight="0" marginwidth="0" title="Contact"></iframe></div>
-    <p class="muted"><a href="https://tally.so/r/X5GAZV" target="_blank" rel="noopener"><span lang="hu">Megnyitás új lapon</span><span lang="en">Open in a New Tab</span></a></p>
-    <p class="muted"><a href="https://fb.me/e/64AQ4iPDU" target="_blank" rel="noopener"><span lang="hu">Kövess minket a Facebook-eseményen</span><span lang="en">Follow the event on Facebook</span></a> · <a href="https://theduoapp.com/en/communities/hungary/budapest/events/AQACAaKQ3ZjheZedmnczcHHLyA" target="_blank" rel="noopener"><span lang="hu">Esemény a Duón</span><span lang="en">Event on Duo</span></a></p>
+    <p class="muted"><a href="https://tally.so/r/X5GAZV" target="_blank" rel="noopener"><span lang="hu">A kapcsolat űrlap megnyitása új lapon</span><span lang="en">Open the contact form in a new tab</span></a></p>
+    <p><span lang="hu">Jelöld be a Facebookon vagy a Duón, hogy ott leszel, és hívd meg a barátaidat is!</span><span lang="en">Mark yourself as going on Facebook or Duo, and invite your friends too!</span></p>
+    <p class="muted"><a href="https://fb.me/e/64AQ4iPDU" target="_blank" rel="noopener"><span lang="hu">Facebook-esemény</span><span lang="en">Facebook event</span></a> · <a href="https://theduoapp.com/en/communities/hungary/budapest/events/AQACAaKQ3ZjheZedmnczcHHLyA" target="_blank" rel="noopener"><span lang="hu">Esemény a Duón</span><span lang="en">Event on Duo</span></a></p>
   </div>
 </section>
 
@@ -310,7 +323,7 @@ footer .note-lines{letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
     <p><span lang="hu">Gyere és kapcsolódj (ki)! Meghívni, megosztani ér! ;)</span><span lang="en">Come &amp; Connect! Inviting and sharing is worth it! ;)</span></p>
     <p><span lang="hu">Szeretettel!</span><span lang="en">With Love!</span></p>
     <p class="sig">Mesmes / Zouk Amigos Budapest</p>
-    <p><span lang="hu">Készült <span class="heart">♥</span>-vel – Mesmes Arts © 2026–2027</span><span lang="en">Made with <span class="heart">♥</span> by Mesmes Arts © 2026–2027</span></p>
+    <p><span lang="hu">Készítette <span class="heart">♥</span> Mesmes Arts © 2026–2027</span><span lang="en">Made with <span class="heart">♥</span> by Mesmes Arts © 2026–2027</span></p>
   </div>
 </footer>
 
